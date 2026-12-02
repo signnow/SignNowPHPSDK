@@ -24,7 +24,7 @@ readonly class Check
         private string $height,
         private string $created,
         private bool $allowEditing,
-        private bool $ownerAsRecipient,
+        private ?bool $ownerAsRecipient = null,
         private ?string $userId = null,
         private string $email = '',
     ) {
@@ -80,7 +80,7 @@ readonly class Check
         return $this->allowEditing;
     }
 
-    public function isOwnerAsRecipient(): bool
+    public function isOwnerAsRecipient(): ?bool
     {
         return $this->ownerAsRecipient;
     }
@@ -113,7 +113,7 @@ readonly class Check
             $data['height'],
             $data['created'],
             $data['allow_editing'],
-            $data['owner_as_recipient'],
+            $data['owner_as_recipient'] ?? null,
             $data['user_id'] ?? null,
             $data['email'] ?? '',
         );

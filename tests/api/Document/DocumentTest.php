@@ -134,6 +134,14 @@ class DocumentTest extends BaseTest
         $this->assertTrue($expectation->getShareInfo() === $response->getShareInfo()->toArray());
         $this->assertTrue(is_object($response->getFieldInvites()));
         $this->assertTrue($expectation->getFieldInvites() === $response->getFieldInvites()->toArray());
+        $checks = $response->getChecks();
+        $this->assertTrue(count($expectation->getChecks()) === $checks->count());
+        foreach ($expectation->getChecks() as $index => $expectedCheck) {
+            $this->assertTrue($expectedCheck['id'] === $checks->get($index)->getId());
+            $this->assertTrue(
+                ($expectedCheck['owner_as_recipient'] ?? null) === $checks->get($index)->isOwnerAsRecipient()
+            );
+        }
     }
 
     /**
