@@ -24,6 +24,7 @@
   "require-dev": {
     "fakerphp/faker": "^1.23",
     "mcustiel/phiremock-server": "^1.2",
+    "psr/http-message": "^1.1",
     "squizlabs/php_codesniffer": "^3.7"
   },
   "autoload-dev": {
